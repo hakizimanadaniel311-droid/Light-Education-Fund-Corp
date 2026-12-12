@@ -122,7 +122,7 @@
 </a>
 
           <!-- Mobile Hamburger Button -->
-          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-stone-200 bg-white text-forest-900 hover:bg-stone-50">
+          <button id="mobile-menu-btn" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-stone-200 bg-white text-forest-900 hover:bg-stone-50">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
@@ -130,15 +130,15 @@
         </div>
       </div>
 
-      <!-- Mobile Navigation Drawer -->
-      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-stone-200/80 space-y-1.5">
-        <button onclick="navigateTo('about'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-forest-950 hover:bg-forest-50">About &amp; Mission</button>
-        <button onclick="navigateTo('how-it-works'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-forest-950 hover:bg-forest-50">Eligibility (80% / +10% Rule)</button>
-        <button onclick="navigateTo('founder'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-forest-950 hover:bg-forest-50">My Story</button>
-        <a href="/founder" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-forest-950 hover:bg-forest-50">About the Founder</a>
-        <button onclick="scrollToDonate(); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-bold bg-sunbeam-100 text-forest-950">How to Donate</button>
-        <button onclick="navigateTo('contact'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-forest-950 hover:bg-forest-50">Contact &amp; Inquiries</button>
-      </div>
+     <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-stone-200/80 space-y-1.5">
+          <a href="index.html" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-forest-950 bg-sunbeam-100/70">Home</a>
+          <a href="about.html" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-forest-950 hover:bg-stone-100">About & Mission</a>
+          <a href="programs.html" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-forest-950 hover:bg-stone-100">Eligibility (80% / +10% Rule)</a>
+          <a href="founder.html" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-forest-950 hover:bg-stone-100">About the Founder</a>
+          <a href="donate.html" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-forest-950 bg-sunbeam-100 hover:bg-sunbeam-200">How to Donate</a>
+          <a href="contact.html" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-forest-950 hover:bg-stone-100">Contact & Inquiries</a>
+        </div>
     </div>
   </header>
 
