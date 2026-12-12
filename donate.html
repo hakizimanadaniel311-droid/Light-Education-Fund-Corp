@@ -27,17 +27,15 @@
   </header>
 
   <!-- Main Donation Section -->
-  <main class="flex-grow flex items-center justify-center px-4 py-12">
-    <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-lg p-7">
-      <script src="https://www.paypal.com/sdk/js?client-id=BAA8AR260OZqSmvfbpWMUIixFpttn1F3jeMFza9j90oNLChqVUsiyIo-740peqJZjm3YrycmklnHMg8cFw&components=hosted-buttons&enable-funding=venmo&currency=USD"></script>
-      <div id="paypal-container-GR8ZR66NG7FQU"></div>
-      <script>
-        paypal.HostedButtons({
-          hostedButtonId: "GR8ZR66NG7FQU",
-        }).render("#paypal-container-GR8ZR66NG7FQU");
-      </script>
-    </div>
-  </main>
+ <div style="max-width: 440px; margin: 48px auto; padding: 28px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);">
+  <script src="https://www.paypal.com/sdk/js?client-id=BAA8AR260OZqSmvfbpWMUIixFpttn1F3jeMFza9j90oNLChqVUsiyIo-740peqJZjm3YrycmklnHMg8cFw&components=hosted-buttons&enable-funding=venmo&currency=USD"></script>
+  <div id="paypal-container-GR8ZR66NG7FQU"></div>
+  <script>
+    paypal.HostedButtons({
+      hostedButtonId: "GR8ZR66NG7FQU",
+    }).render("#paypal-container-GR8ZR66NG7FQU");
+  </script>
+</div>
 
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
