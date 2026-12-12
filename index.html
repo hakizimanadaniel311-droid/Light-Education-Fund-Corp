@@ -775,27 +775,7 @@
     // Navigate smoothly to any section
     function navigateTo(sectionId) {
       const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function scrollToDonate() {
-      const el = document.getElementById('donate');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      menu.classList.toggle('hidden');
-    }
-
-    // Donation Form Interactions
-    function setDonationFrequency(freq) {
-      donationFrequency = freq;
-      const btnOnce = document.getElementById('freq-once');
-      const btnSem = document.getElementById('freq-semester');
-
-      if (freq === 'once') {
-        btnOnce.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-forest-950 shadow-sm transition cursor-pointer';
+     
         btnSem.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-forest-950 transition cursor-pointer';
       } else {
         btnSem.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-forest-950 shadow-sm transition cursor-pointer';
