@@ -332,10 +332,123 @@
     </div>
   </footer>
 
+ <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-forest-950 text-white text-sm font-semibold shadow-xl border border-forest-700">
+    <span class="w-2.5 h-2.5 rounded-full bg-sunbeam-400"></span>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
   <!-- JAVASCRIPT LOGIC -->
- btnOnce.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-forest-950 shadow-sm transition cursor-pointer';
+  <script>
+    let donationFrequency = 'once';
+
+    function navigateTo(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function scrollToDonate() {
+      const el = document.getElementById('donate');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function setDonationFrequency(freq) {
+      donationFrequency = freq;
+      const btnOnce = document.getElementById('freq-once');
+      const btnSem = document.getElementById('freq-semester');
+
+      if (freq === 'once') {
+        btnOnce.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-forest-950 shadow-sm transition cursor-pointer';
         btnSem.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-forest-950 transition cursor-pointer';
       } else {
         btnSem.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-forest-950 shadow-sm transition cursor-pointer';
         btnOnce.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-forest-950 transition cursor-pointer';
-    let donationFrequency = 'once';
+      }
+    }
+
+    function selectDonationAmount(amount) {
+      document.getElementById('custom-amount').value = amount;
+      document.getElementById('submit-amount-label').textContent = `$${amount}`;
+
+      document.querySelectorAll('.amount-btn').forEach(btn => {
+        const btnAmt = Number(btn.getAttribute('data-amt'));
+        if (btnAmt === amount) {
+          btn.className = 'amount-btn py-3 rounded-xl border-2 border-forest-800 bg-forest-50 font-display font-bold text-base text-forest-950 transition cursor-pointer';
+        } else {
+          btn.className = 'amount-btn py-3 rounded-xl border border-stone-300 font-display font-bold text-base text-forest-950 hover:border-forest-700 transition cursor-pointer';
+        }
+      });
+    }
+
+    function syncCustomAmount() {
+      const val = Number(document.getElementById('custom-amount').value) || 0;
+      document.getElementById('submit-amount-label').textContent = `$${val}`;
+      document.querySelectorAll('.amount-btn').forEach(btn => {
+        btn.className = 'amount-btn py-3 rounded-xl border border-stone-300 font-display font-bold text-base text-forest-950 hover:border-forest-700 transition cursor-pointer';
+      });
+    }
+
+    function selectPaymentMethod(method) {
+      ['card', 'momo', 'bank'].forEach(m => {
+        const tab = document.getElementById(`pay-tab-${m}`);
+        const panel = document.getElementById(`pay-panel-${m}`);
+        if (m === method) {
+          tab.className = 'pay-method-tab py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-forest-950 shadow-sm transition cursor-pointer';
+          panel.classList.remove('hidden');
+        } else {
+          tab.className = 'pay-method-tab py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-forest-950 transition cursor-pointer';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function handleDonationSubmit(event) {
+      event.preventDefault();
+      const amount = document.getElementById('custom-amount').value || 150;
+      const designation = document.getElementById('sponsor-student-select').value;
+      const freqLabel = donationFrequency === 'semester' ? 'Per Semester' : 'One-Time';
+      const randomReceipt = 'LEF-2026-' + Math.floor(1000 + Math.random() * 9000);
+
+      document.getElementById('receipt-id').textContent = randomReceipt;
+      document.getElementById('receipt-designation').textContent = designation;
+      document.getElementById('receipt-amount').textContent = `$${amount} USD (${freqLabel})`;
+
+      document.getElementById('donation-form').classList.add('hidden');
+      document.getElementById('donation-success').classList.remove('hidden');
+    }
+
+    function resetDonationForm() {
+      document.getElementById('donation-success').classList.add('hidden');
+      document.getElementById('donation-form').classList.remove('hidden');
+    }
+
+    function copyText(text, message) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast('Please copy manually: ' + text);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+  </script>
