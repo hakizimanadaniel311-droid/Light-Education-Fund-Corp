@@ -110,17 +110,13 @@
   </header>
 
   
-    <main class="py-12 px-4">
+  <main class="py-12 px-4">
     <div style="max-width: 440px; margin: 0 auto; padding: 28px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);">
-      <script src="https://www.paypal.com/sdk/js?client-id=BAA8AR260OZqSmvfbpWMUIixFpttn1F3jeMFza9j90oNLChqVUsiyIo-740peqJZjm3YrycmklnHMg8cFw&components=hosted-buttons&enable-funding=venmo&currency=USD"></script>
       <div id="paypal-container-GR8ZR66NG7FQU"></div>
-      <script>
-        paypal.HostedButtons({
-          hostedButtonId: "GR8ZR66NG7FQU",
-        }).render("#paypal-container-GR8ZR66NG7FQU");
-      </script>
     </div>
   </main>
+
+  <script src="https://www.paypal.com/sdk/js?client-id=BAA8AR260OZqSmvfbpWMUIixFpttn1F3jeMFza9j90oNLChqVUsiyIo-740peqJZjm3YrycmklnHMg8cFw&components=hosted-buttons&enable-funding=venmo&currency=USD" onload="paypal.HostedButtons({ hostedButtonId: 'GR8ZR66NG7FQU' }).render('#paypal-container-GR8ZR66NG7FQU')"></script>
  
 
   <footer class="bg-forest-950 text-forest-200 border-t border-forest-900">
