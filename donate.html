@@ -64,10 +64,17 @@
 <body class="antialiased selection:bg-sunbeam-200 selection:text-forest-950">
 <h2>Donate to Support Light Education Fund</h2>
 
-<!-- Paste PayPal Part 1 here -->
+<!-- Paste PayPal Part 1 here --><script 
+  src="https://www.paypal.com/sdk/js?client-id=BAA8AR260OZqSmvfbpWMUIIxFpttn1F3jeMFza9j90oNLChqVUsiyIo-740peqJZjm3YrycmklnHMg8cFw&components=hosted-buttons&enable-funding=venmo&currency=USD">
+</script>
 <script src="https://www.paypal.com/sdk/js?client-id=BAA8AR260OZqSmvfbpWMUIixFpttn1F3jeMFza9j90oNLChqVUsiyIo-740peqJZjm3YrycmklnHMg8cFw&components=hosted-buttons&enable-funding=venmo&currency=USD"></script>
 
-<!-- Paste PayPal Part 2 here -->
+<!-- Paste PayPal Part 2 here --><div id="paypal-container-GR8ZR66NG7FQU"></div>
+<script>
+  paypal.HostedButtons({
+    hostedButtonId: "GR8ZR66NG7FQU",
+  }).render("#paypal-container-GR8ZR66NG7FQU")
+</script>
 <div id="paypal-container-GR8ZR66NG7FQU"></div>
 <script>
   paypal.HostedButtons({
@@ -120,8 +127,7 @@
     </div>
   </header>
 <script 
-  src="https://www.paypal.com/sdk/js?client-id=BAA8AR260OZqSmvfbpWMUIIxFpttn1F3jeMFza9j90oNLChqVUsiyIo-740peqJZjm3YrycmklnHMg8cFw&components=hosted-buttons&enable-funding=venmo&currency=USD">
-</script>
+
   <main>
     <!-- Hero -->
     <section class="relative overflow-hidden bg-forest-900 text-white">
@@ -245,61 +251,10 @@
                 </div>
               </div>
 
-              <!-- Payment Method Tabs -->
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">
-                  Choose Payment Method
-                </label>
-                <div class="grid grid-cols-3 gap-2 p-1 rounded-xl bg-stone-100 border border-stone-200 mb-4">
-                  <button type="button" onclick="selectPaymentMethod('card')" id="pay-tab-card" class="pay-method-tab py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-forest-950 shadow-sm transition cursor-pointer">
-                    Card / Apple Pay
-                  </button>
-                  <button type="button" onclick="selectPaymentMethod('momo')" id="pay-tab-momo" class="pay-method-tab py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-forest-950 transition cursor-pointer">
-                    MTN MoMo / Airtel
-                  </button>
-                  <button type="button" onclick="selectPaymentMethod('bank')" id="pay-tab-bank" class="pay-method-tab py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-forest-950 transition cursor-pointer">
-                    Bank / Wire
-                  </button>
+             
                 </div>
 
-                <!-- Method 1: Card Details -->
-                <div id="pay-panel-card" class="space-y-3 p-4 rounded-2xl bg-stone-50 border border-stone-200">
-                  <div class="grid sm:grid-cols-2 gap-3">
-                    <div>
-                      <label class="block text-xs font-semibold text-stone-600 mb-1">Donor Full Name</label>
-                      <input type="text" id="donor-name" required="" placeholder="e.g., Sarah Jenkins" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600">
-                    </div>
-                    <div>
-                      <label class="block text-xs font-semibold text-stone-600 mb-1">Email for Tuition Receipt</label>
-                      <input type="email" id="donor-email" required="" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600">
-                    </div>
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-stone-600 mb-1">Card Information (Encrypted)</label>
-                    <div class="grid grid-cols-12 gap-2">
-                      <input type="text" placeholder="Card Number •••• •••• •••• 4242" class="col-span-7 px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600">
-                      <input type="text" placeholder="MM/YY" class="col-span-3 px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600">
-                      <input type="text" placeholder="CVC" class="col-span-2 px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600">
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Method 2: MTN MoMo / Airtel Money -->
-                <div id="pay-panel-momo" class="hidden space-y-3 p-4 rounded-2xl bg-sunbeam-50/70 border border-sunbeam-200 text-sm">
-                  <div class="flex items-center justify-between">
-                    <span class="font-bold text-forest-950">Mobile Money Rwanda (MTN MoMo / Airtel)</span>
-                    <span class="px-2 py-0.5 rounded bg-sunbeam-400 text-forest-950 text-xs font-extrabold">Instant RWF / USD</span>
-                  </div>
-                  <p class="text-stone-700 text-xs leading-relaxed">
-                    Send directly via MTN MoMo Pay Code or Airtel Money in Rwanda, then enter your transaction reference below so we can issue your donor receipt:
-                  </p>
-                  <div class="p-3 rounded-xl bg-white border border-sunbeam-300 flex items-center justify-between gap-2">
-                    <div>
-                      <span class="text-[11px] uppercase font-bold text-stone-500 block">MTN MoMo Merchant Code</span>
-                      <span class="font-mono font-extrabold text-base text-forest-950" id="momo-code-text">*182*8*1*40892# (Light Education Fund Corp - LEF)</span>
-                    </div>
-                    <button type="button" onclick="copyText('*182*8*1*40892#', 'MoMo code copied!')" class="px-3 py-1.5 rounded-lg bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 cursor-pointer">
-                      Copy Code
+              
                     </button>
                   </div>
                   <div class="grid sm:grid-cols-2 gap-3 pt-1">
