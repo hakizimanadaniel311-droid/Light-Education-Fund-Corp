@@ -130,74 +130,205 @@
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-8 sm:p-12 space-y-5">
           <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-forest-700">
-            <span class="w-2 h-2 rounded-full bg-sunbeam-500"></span>
-            <span>Meet the Founder</span>
-          </div>
+                       <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">
+                Choose Payment Method
+              </label>
+              <div class="grid grid-cols-3 gap-2 p-1 rounded-xl bg-stone-100 border border-stone-200 mb-4">
+                <button type="button" onclick="selectPaymentMethod('card')" id="pay-tab-card" class="pay-method-tab py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-forest-950 shadow-sm transition cursor-pointer">
+                  Card / Apple Pay
+                </button>
+                <button type="button" onclick="selectPaymentMethod('momo')" id="pay-tab-momo" class="pay-method-tab py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-forest-950 transition cursor-pointer">
+                  MTN MoMo / Airtel
+                </button>
+                <button type="button" onclick="selectPaymentMethod('bank')" id="pay-tab-bank" class="pay-method-tab py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-forest-950 transition cursor-pointer">
+                  Bank / Wire
+                </button>
+              </div>
 
-         <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-forest-950">
-          Your Gift Keeps a Student in School
-        </h2>
+              <!-- Method 1: Card Details -->
+              <div id="pay-panel-card" class="space-y-3 p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Donor Full Name</label>
+                    <input type="text" id="donor-name" required="" placeholder="e.g., Sarah Jenkins" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Email for Tuition Receipt</label>
+                    <input type="email" id="donor-email" required="" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-600 mb-1">Card Information (Encrypted)</label>
+                  <div class="grid grid-cols-12 gap-2">
+                    <input type="text" placeholder="Card Number •••• •••• •••• 4242" class="col-span-7 px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600">
+                    <input type="text" placeholder="MM/YY" class="col-span-3 px-3 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600">
+                    <input type="text" placeholder="CVC" class="col-span-2 px-3 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600">
+                  </div>
+                </div>
+              </div>
 
-        <p class="text-stone-700 leading-relaxed">
-          Every contribution to <strong>Light Education Fund Corp (LEF)</strong> goes directly toward helping bright, underserved high school students in Rwanda stay in the classroom and complete their secondary education.
-        </p>
+              <!-- Method 2: MTN MoMo / Airtel Money -->
+              <div id="pay-panel-momo" class="hidden space-y-3 p-4 rounded-2xl bg-sunbeam-50/70 border border-sunbeam-200 text-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-forest-950">Mobile Money Rwanda (MTN MoMo / Airtel)</span>
+                  <span class="px-2 py-0.5 rounded bg-sunbeam-400 text-forest-950 text-xs font-extrabold">Instant RWF / USD</span>
+                </div>
+                <p class="text-stone-700 text-xs leading-relaxed">
+                  Send directly via MTN MoMo Pay Code or Airtel Money in Rwanda, then enter your transaction reference below so we can issue your donor receipt:
+                </p>
+                <div class="p-3 rounded-xl bg-white border border-sunbeam-300 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] uppercase font-bold text-stone-500 block">MTN MoMo Merchant Code</span>
+                    <span class="font-mono font-extrabold text-base text-forest-950" id="momo-code-text">*182*8*1*40892# (Light Education Fund Corp - LEF)</span>
+                  </div>
+                  <button type="button" onclick="copyText('*182*8*1*40892#', 'MoMo code copied!')" class="px-3 py-1.5 rounded-lg bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 cursor-pointer">
+                    Copy Code
+                  </button>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                  <input type="text" id="momo-sender-name" placeholder="Your Full Name" class="px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm">
+                  <input type="text" id="momo-ref" placeholder="MoMo Transaction ID (Optional)" class="px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm">
+                </div>
+              </div>
 
-        <p class="text-stone-700 leading-relaxed">
-          For many families, even modest school fees, uniforms, or textbooks stand in the way of a student's future. Your generosity removes those barriers so motivated young learners can focus on their studies and graduate.
-        </p>
+              <!-- Method 3: Bank Wire / ACH -->
+              <div id="pay-panel-bank" class="hidden space-y-3 p-4 rounded-2xl bg-forest-50 border border-forest-200 text-sm">
+                <span class="font-bold text-forest-950 block">Direct Bank Wire / ACH Transfer Details</span>
+                <p class="text-xs text-stone-600">
+                  Ideal for international wires, donor-advised funds, or direct school sponsorship grants.
+                </p>
+                <div class="p-3.5 rounded-xl bg-white border border-forest-200 space-y-1.5 text-xs font-mono text-stone-800">
+                  <div class="flex justify-between"><span>Account Name:</span><strong>Light Education Fund Corp (LEF)</strong></div>
+                  <div class="flex justify-between"><span>Bank Name:</span><strong>Bank of Kigali / International Partner Bank</strong></div>
+                  <div class="flex justify-between"><span>SWIFT / BIC:</span><strong>BKIGRWRWXXX</strong></div>
+                  <div class="flex justify-between"><span>Account / Routing:</span><strong>00040-06928411-84 (USD)</strong></div>
+                </div>
+                <button type="button" onclick="copyText('Account: Light Education Fund Corp (LEF) | SWIFT: BKIGRWRWXXX | Acct: 00040-06928411-84', 'Bank wire details copied!')" class="px-3.5 py-2 rounded-xl bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 cursor-pointer">
+                  Copy Wire Instructions
+                </button>
+              </div>
+            </div>
 
-        <p class="text-stone-700 leading-relaxed">
-          Whether you make a one-time contribution or sponsor a student's ongoing tuition, your support creates lasting change for a student, their family, and their community.
-        </p>
+            <!-- Submit Button -->
+            <button type="submit" class="w-full py-4 rounded-2xl bg-sunbeam-500 hover:bg-sunbeam-400 text-forest-950 font-extrabold text-base shadow-lg shadow-sunbeam-500/20 transition cursor-pointer">
+              Complete Tuition Contribution (<span id="submit-amount-label">$150</span>)
+            </button>
 
-        <p class="text-stone-700 leading-relaxed">
-          <strong>Transparency Note:</strong> Light Education Fund Corp is a nonprofit corporation registered in the State of Idaho, USA. If you have questions about giving options or sponsoring a specific student, please contact us directly.
-        </p>
+            <p class="text-center text-xs text-stone-500">
+              Light Education Fund Corp (LEF) • Founded by me, Daniel Hakizimana • 100% Year-End Verified Scholarship Transparency
+            </p>
+          </form>
 
-        <!-- Impact Tiers -->
-        <div class="pt-4 grid grid-cols-2 gap-3">
-          <div class="p-3.5 rounded-2xl bg-forest-950 border border-forest-700/80">
-            <span class="font-display font-extrabold text-lg text-sunbeam-400 block">$25 • Supplies</span>
-            <span class="text-xs text-forest-100 leading-snug block mt-0.5">Notebooks, pens, and classroom essentials</span>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-forest-950 border border-forest-700/80">
-            <span class="font-display font-extrabold text-lg text-sunbeam-400 block">$50 • Uniform &amp; Books</span>
-            <span class="text-xs text-forest-100 leading-snug block mt-0.5">Required school uniform and core textbooks</span>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-forest-950 border border-forest-700/80">
-            <span class="font-display font-extrabold text-lg text-sunbeam-400 block">$100 • One Term</span>
-            <span class="text-xs text-forest-100 leading-snug block mt-0.5">Covers a full academic term of school tuition</span>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-forest-950 border border-forest-700/80">
-            <span class="font-display font-extrabold text-lg text-sunbeam-400 block">$300 • Full Year</span>
-            <span class="text-xs text-forest-100 leading-snug block mt-0.5">Complete annual high school scholarship</span>
-          </div>
-        </div>
-          </div>
-
-         <a href="mailto:info@lightdonationfund.org?subject=Student%20Sponsorship%20Inquiry" class="px-6 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm">
-  Contact Us to Donate
-</a>
-         <a href="programs.html" class="px-6 py-3 rounded-xl border border-stone-300 hover:bg-stone-50 text-forest-950 font-semibold text-sm">
-  Explore Our Programs
-</a>
-            </a>
+          <!-- Donation Confirmation Receipt State (Hidden until submitted) -->
+          <div id="donation-success" class="hidden py-8 text-center space-y-5">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <div>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase">Murakoze Cyane! Thank You!</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-forest-950 mt-3">Your Tuition Gift Is Confirmed</h3>
+              <p class="text-stone-600 text-sm sm:text-base max-w-md mx-auto mt-2" id="receipt-summary-text">
+                Thank you for supporting Rwandan high school scholars achieving 80%+ or +10% grade growth at the end of the year.
+              </p>
+            </div>
+            <div class="max-w-md mx-auto p-4 rounded-2xl bg-stone-50 border border-stone-200 text-left text-xs space-y-2">
+              <div class="flex justify-between"><span class="text-stone-500">Receipt ID:</span><strong class="font-mono text-forest-950" id="receipt-id">LEF-2026-8841</strong></div>
+              <div class="flex justify-between"><span class="text-stone-500">Designation:</span><strong class="text-forest-950" id="receipt-designation">General 80% Merit Tuition Fund</strong></div>
+              <div class="flex justify-between"><span class="text-stone-500">Amount &amp; Frequency:</span><strong class="text-emerald-700" id="receipt-amount">$150 (One-Time)</strong></div>
+            </div>
+            <div class="pt-2 flex flex-wrap justify-center gap-3">
+              <button type="button" onclick="resetDonationForm()" class="px-5 py-2.5 rounded-xl border border-stone-300 text-sm font-bold text-forest-950 hover:bg-stone-50 cursor-pointer">
+                Make Another Gift
+              </button>
+              <button type="button" onclick="navigateTo('founder')" class="px-5 py-2.5 rounded-xl bg-forest-900 text-white text-sm font-bold hover:bg-forest-800 cursor-pointer">
+                Read Daniel's Story
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="bg-forest-950 text-forest-200 border-t border-forest-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-forest-400">
-      <p>© 2026 Light Education Fund Corp (LEF) • Daniel Hakizimana. All rights reserved.</p>
-      <p>🇷🇼 Investing in Rwanda's Future Leaders</p>
     </div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 text-xs text-forest-300 space-y-2 text-center">
-      <p>Email: <a href="mailto:info@lightdonationfund.org" class="text-sunbeam-300 hover:underline">info@lightdonationfund.org</a></p>
-      <p>Light Education Fund Corp is a nonprofit corporation registered only in the State of Idaho, USA. It is not yet recognized as tax-exempt by the IRS, so donations are not currently tax-deductible.</p>
+  </section>
+
+  <!-- 5. CONTACT & STUDENT / DONOR INQUIRY SECTION -->
+  <section id="contact" class="py-20 bg-white border-b border-stone-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center space-y-3 mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-forest-100 text-forest-800 font-bold text-xs uppercase tracking-wider">Connect With Me</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-forest-950">Donor Partnerships &amp; Student Applications</h2>
+        <p class="text-stone-600 text-base sm:text-lg max-w-2xl mx-auto">
+          Have questions about sponsoring a student, partnering with a Rwandan secondary school, or applying for the 80% / +10% scholarship? Email us at <a href="mailto:info@lightdonationfund.org" class="text-forest-800 font-semibold underline">info@lightdonationfund.org</a>.
+        </p>
+      </div>
+
+      <div class="bg-stone-50 rounded-3xl p-6 sm:p-10 border border-stone-200/90 shadow-sm">
+        <div class="text-center space-y-4">
+          <p class="text-sm font-bold uppercase tracking-wider text-stone-600">Email Us</p>
+          <a href="mailto:info@lightdonationfund.org" class="inline-block font-display text-2xl sm:text-3xl font-extrabold text-forest-900 underline" style="overflow-wrap:anywhere">info@lightdonationfund.org</a>
+          <p class="text-sm text-stone-600">We read every email and will get back to you as soon as possible.</p>
+          <a href="mailto:info@lightdonationfund.org" class="inline-block px-8 py-3.5 rounded-2xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm shadow transition">
+            Send Us an Email
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-forest-950 text-white text-sm font-semibold shadow-xl border border-forest-700">
+    <span class="w-2.5 h-2.5 rounded-full bg-sunbeam-400"></span>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-forest-950 text-forest-200 border-t border-forest-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-forest-800">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-forest-800 flex items-center justify-center text-sunbeam-400 font-display font-extrabold">
+              LEF
+            </div>
+            <span class="font-display font-extrabold text-xl text-white">Light Education Fund Corp (LEF)</span>
+          </div>
+          <p class="text-sm text-forest-200/90 leading-relaxed max-w-md">
+            I started the Light Education Fund Corp (LEF) to empower determined Rwandan high school students with 100% tuition scholarships when they earn 80% or higher—or improve by at least 10%—at the end of the school year.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><button onclick="navigateTo('about')" class="hover:text-sunbeam-400 transition cursor-pointer">About &amp; Mission</button></li>
+            <li><button onclick="navigateTo('how-it-works')" class="hover:text-sunbeam-400 transition cursor-pointer">80% &amp; +10% Eligibility Rules</button></li>
+            <li><button onclick="navigateTo('founder')" class="hover:text-sunbeam-400 transition cursor-pointer">My Story (Daniel Hakizimana)</button></li>
+            <li><a href="/founder" class="hover:text-sunbeam-400 transition cursor-pointer">About the Founder</a></li>
+            <li><button onclick="scrollToDonate()" class="hover:text-sunbeam-400 transition cursor-pointer">How to Donate</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-sunbeam-400 transition cursor-pointer">Contact</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-sm">
+          <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs">Contact &amp; Accountability</h4>
+          <p class="text-forest-200/90">Kigali, Rwanda &amp; International Donor Office</p>
+          <p class="text-forest-200/90">Email: <a href="mailto:info@lightdonationfund.org" class="text-sunbeam-300 hover:underline">info@lightdonationfund.org</a></p>
+          <p class="text-xs text-forest-300 pt-2">
+            Every scholarship is verified against official end-of-year high school report cards.
+          </p>
+          <p class="text-xs text-forest-300">Light Education Fund Corp is a nonprofit corporation registered only in the State of Idaho, USA. It is not yet recognized as tax-exempt by the IRS, so donations are not currently tax-deductible.</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-forest-400">
+        <p>© 2026 Light Education Fund Corp (LEF) • Daniel Hakizimana. All rights reserved.</p>
+        <p>🇷🇼 Investing in Rwanda's Future Leaders</p>
+      </div>
     </div>
   </footer>
 
-</body>
-</html>
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    let donationFrequency = 'once';
