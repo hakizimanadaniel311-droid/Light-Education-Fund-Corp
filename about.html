@@ -110,20 +110,131 @@
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="relative overflow-hidden bg-forest-900 text-white">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <span class="inline-block px-3 py-1 rounded-full bg-sunbeam-400/20 text-sunbeam-300 text-xs font-bold uppercase tracking-wider mb-6">
-          About us
-        </span>
-        <div class="mx-auto rounded-3xl bg-gradient-to-tr from-sunbeam-500 to-sunbeam-300 p-1 shadow-xl mb-6" style="width:10rem;height:10rem;">
-            <img src="daniel-hakizimana.png" alt="Daniel Hakizimana, founder of the Light Education Fund Corp" width="414" height="414" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:20px;">
-          </div>
-        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white">About us</h1>
-        <p class="text-sunbeam-300 font-semibold mt-2">Founder, Light Education Fund Corp (LEF)</p>
-        <p class="text-forest-200 text-sm mt-2">🇷🇼 From Rwanda • Biochemistry Student at BYU–Idaho</p>
-      </div>
-    </section>
+   <style>
+  .board-section {
+    background-color: #1c3a2b;
+    color: #ffffff;
+    text-align: center;
+    padding: 4rem 1.5rem;
+    font-family: Arial, sans-serif;
+  }
+
+  .board-section h2 {
+    font-size: 2.25rem;
+    margin-bottom: 2.5rem;
+    color: #ffffff;
+  }
+
+  /* Row 1: Founder centered at the top */
+  .founder-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+
+  .founder-row .board-card img {
+    width: 190px;
+    height: 190px;
+  }
+
+  /* Row 2: 3 board members */
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto 3rem auto;
+  }
+
+  /* Row 3: Secretary and Advisor centered underneath */
+  .officers-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .board-card img {
+    width: 165px;
+    height: 165px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 18px;
+    border: 3px solid #f4b400;
+    margin-bottom: 1rem;
+  }
+
+  .board-card h3 {
+    margin: 0.25rem 0;
+    font-size: 1.25rem;
+    color: #ffffff;
+  }
+
+  .board-card p {
+    margin: 0;
+    color: #f4b400;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  /* Stacks neatly on phones */
+  @media (max-width: 700px) {
+    .board-grid,
+    .officers-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<section class="board-section">
+  <h2>Board of Directors</h2>
+
+  <!-- Row 1: Founder centered at the top -->
+  <div class="founder-row">
+    <div class="board-card">
+      <img src="daniel-hakizimana.png" alt="Daniel Hakizimana, Founder & Board President">
+      <h3>Daniel Hakizimana</h3>
+      <p>Founder & Board President</p>
+    </div>
+  </div>
+
+  <!-- Row 2: 3 board members -->
+  <div class="board-grid">
+    <div class="board-card">
+      <img src="Board Member-1.jpg" alt="Kaylynn Sue Hakizimana, Board Member">
+      <h3>Kaylynn Sue Hakizimana</h3>
+      <p>Board Member</p>
+    </div>
+
+    <div class="board-card">
+      <img src="Board Member-2.jpg" alt="Jhuel Onwuka, Board Member">
+      <h3>Jhuel Onwuka</h3>
+      <p>Board Member</p>
+    </div>
+
+    <div class="board-card">
+      <img src="Board Member-3.jpg" alt="Joseph Burge, Board Member">
+      <h3>Joseph Burge</h3>
+      <p>Board Member</p>
+    </div>
+  </div>
+
+  <!-- Row 3: Secretary and Advisor underneath -->
+  <div class="officers-row">
+    <div class="board-card">
+      <img src="Secretary.png" alt="Olivia Tucker, Secretary">
+      <h3>Olivia Tucker</h3>
+      <p>Secretary</p>
+    </div>
+
+    <div class="board-card">
+      <img src="Advisor.jpg" alt="Josh Bull, Advisor">
+      <h3>Josh Bull</h3>
+      <p>Advisor</p>
+    </div>
+  </div>
+</section>
 
     <!-- Biography -->
     <section class="py-20 bg-[#f6f6f1] border-b border-stone-200/80">
